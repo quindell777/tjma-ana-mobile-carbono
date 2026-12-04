@@ -1,0 +1,130 @@
+/*
+ * Sistema ANA — mobile "Carbono". Tokens-base (tema m1) + temas por classe em themes.css.
+ */
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/geist-mono';
+@import 'tailwindcss';
+@import './themes.css';
+
+@theme static {
+  --color-ink-black: #0f1f24;
+  --color-paper-white: #ffffff;
+  --color-mist-gray: #e8eef0;
+  --color-fog-white: #f7fafa;
+  --color-slate-gray: #5d6f75;
+  --color-ash-gray: #8a9a9f;
+  --color-smoke-gray: #a9b6ba;
+  --color-hairline: #e2e9eb;
+  --color-canvas: #f2f5f6;
+  --color-line: #e2e9eb;
+  --color-on-brand: #ffffff;
+  --color-brand-50: #e8f8f7;
+  --color-brand-100: #c9efec;
+  --color-brand-200: #96ded9;
+  --color-brand-300: #5cc7c0;
+  --color-brand-400: #2aaea6;
+  --color-brand-500: #10948d;
+  --color-brand-600: #0b7f79;
+  --color-brand-700: #0c6763;
+  --color-brand-800: #0d524f;
+  --color-brand-900: #0b3b39;
+  --color-sky-50: #ebf3ff;
+  --color-sky-100: #d4e5ff;
+  --color-sky-400: #4f8ff0;
+  --color-sky-600: #2f6fd0;
+  --color-indigo-50: #f2efff;
+  --color-indigo-400: #8a72e8;
+  --color-indigo-700: #5b45b8;
+  --color-success: #16a34a;
+  --color-success-50: #e7f7ee;
+  --color-success-700: #12803b;
+  --font-serif: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --radius-card: 22px;
+  --radius-card-elevated: 18px;
+  --radius-card-sm: 14px;
+  --radius-input: 12px;
+  --radius-image: 12px;
+  --radius-control: 12px;
+  --shadow-hairline: 0 0 0 1px oklch(from var(--color-brand-900) l c h / 0.06);
+  --shadow-popover: 0 8px 24px -8px oklch(from var(--color-brand-900) l c h / 0.18);
+  --shadow-modal: 0 20px 50px -12px oklch(from var(--color-brand-900) l c h / 0.3);
+  --shadow-artifact: 0 10px 30px -10px oklch(from var(--color-brand-900) l c h / 0.2);
+  --shadow-brand: 0 6px 16px -6px oklch(from var(--color-brand-600) l c h / 0.6);
+  --shadow-brand-soft: 0 10px 28px -12px oklch(from var(--color-brand-600) l c h / 0.45);
+  --shadow-avatar: 0 0 0 2px var(--color-paper-white);
+  --color-background: var(--color-paper-white);
+  --color-foreground: var(--color-ink-black);
+  --color-muted: var(--color-mist-gray);
+  --color-muted-foreground: var(--color-slate-gray);
+  --color-primary: var(--color-brand-600);
+  --color-primary-foreground: var(--color-on-brand);
+  --color-secondary: var(--color-mist-gray);
+  --color-secondary-foreground: var(--color-ink-black);
+  --color-destructive: #d93636;
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-brand-500);
+  --color-critical: #e5484d;
+  --color-critical-50: #fdecec;
+
+  --text-caption: 13px;
+  --text-caption--line-height: 1.45;
+  --text-body: 16px;
+  --text-body--line-height: 1.45;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.4;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.35;
+  --text-heading-sm: 24px;
+  --text-heading-sm--line-height: 1.15;
+  --text-heading: 32px;
+  --text-heading--line-height: 1.1;
+  --text-heading-lg: 40px;
+  --text-heading-lg--line-height: 1.05;
+  --text-display: 52px;
+  --text-display--line-height: 1;
+
+  --font-weight-w200: 200;
+  --font-weight-w300: 300;
+  --font-weight-w400: 400;
+  --font-weight-w430: 430;
+  --font-weight-w450: 450;
+  --font-weight-w480: 480;
+  --font-weight-w600: 600;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overscroll-behavior-y: none;
+  }
+  h1, h2 { font-family: var(--font-serif); }
+  ::placeholder { color: var(--color-smoke-gray); }
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+}
+
+/* Utilitários de layout mobile */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.safe-bottom { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.safe-top { padding-top: max(0px, env(safe-area-inset-top)); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+@keyframes sheet-up { from { transform: translateY(100%) } to { transform: none } }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: no-preference) {
+  .anim-rise { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+  .anim-sheet { animation: sheet-up .32s cubic-bezier(.2,.8,.2,1) both; }
+  .anim-fade { animation: fade .25s ease-out both; }
+}
