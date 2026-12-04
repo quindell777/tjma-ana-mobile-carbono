@@ -23,8 +23,8 @@ export function Mark({ size = 36, pulse, className }: MarkProps) {
   )
 }
 
-export function Plies({ state, className, size }: { state?: AnaState; className?: string; size: number }) {
-  return <Presence3D Scene={CarbonScene} state={state} className={className} style={{ width: size, height: size }} fallback={<span className="grid size-full place-items-center"><Mark size={size * 0.45} /></span>} />
+export function Plies({ state, className, size }: { state?: AnaState; className?: string; size: number | string }) {
+  return <Presence3D Scene={CarbonScene} state={state} className={className} style={{ width: size, height: size }} fallback={<span className="grid size-full place-items-center"><Mark size={typeof size === "number" ? size * 0.45 : 110} /></span>} />
 }
 
 export const mono = 'font-mono text-[10.5px] tracking-[0.14em] uppercase text-ash-gray'

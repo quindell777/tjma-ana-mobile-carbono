@@ -3,10 +3,14 @@ import { Frame } from '../Frame'
 import { LoginFields } from '../kit'
 import { Mark, mono, Plies } from './brand'
 import { BASE } from './config'
+import { useWide } from '../useMedia'
+import { LoginDesk } from './Desk'
 
 /** Entrada m7: trama de carbono, lâminas 3D, tipografia leve e um único acento laranja. */
 export function Login() {
   useThemeClass('theme-m7', '#0a0b0c')
+  const wide = useWide()
+  if (wide) return <MarkContext.Provider value={Mark}><Frame wide className="weave"><LoginDesk /></Frame></MarkContext.Provider>
   return (
     <MarkContext.Provider value={Mark}>
       <Frame backdrop="#050505" className="weave">

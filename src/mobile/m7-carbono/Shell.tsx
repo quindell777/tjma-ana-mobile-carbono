@@ -3,6 +3,8 @@ import { cn } from '@/lib/cn'
 import { MarkContext, useThemeClass } from '../brand'
 import { fixedCol, Frame } from '../Frame'
 import { useChat } from '../useChat'
+import { useWide } from '../useMedia'
+import { TopNav } from './Desk'
 import { Mark, mono } from './brand'
 import { BASE } from './config'
 
@@ -14,13 +16,15 @@ export function Shell() {
   const chat = useChat()
   const { pathname } = useLocation()
   const inChat = pathname.endsWith('/assistente')
+  const wide = useWide()
   return (
     <MarkContext.Provider value={Mark}>
-      <Frame backdrop="#050505" className="weave">
-        <main className="flex flex-1 flex-col pb-16">
+      <Frame wide backdrop="#050505" className="weave">
+        {wide && <TopNav chat={chat} />}
+        <main className={cn('flex flex-1 flex-col', !wide && 'pb-16')}>
           <Outlet context={chat} />
         </main>
-        {!inChat && (
+        {!inChat && !wide && (
           <Link to={BASE + '/assistente'} className={cn(fixedCol, 'safe-bottom bottom-0 z-40 flex items-center gap-3 border-t-[0.5px] border-line bg-canvas/90 px-5 py-3.5 backdrop-blur-xl')}>
             <span className={cn('size-1.5 rounded-full bg-brand-600', chat.anaState !== 'idle' && 'motion-safe:animate-ping')} />
             <span className={cn(mono, 'text-ink-black')}>ANA · {STATE[chat.anaState]}</span>

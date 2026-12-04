@@ -1,6 +1,6 @@
 # Sistema ANA — mobile · Carbono
 
-Proposta de interface **para celular** do assistente de IA do TJMA. Uma das versões
+Proposta de interface **para celular, tablet e computador** do assistente de IA do TJMA. Uma das versões
 mobile, cada uma com esqueleto, tipografia, cores e cena 3D próprios, em repositórios separados.
 
 - Site: https://quindell777.github.io/tjma-ana-mobile-carbono/
@@ -19,3 +19,6 @@ npm run dev
 
 O login é fictício (qualquer usuário e senha) e o Assistente responde sempre "Teste concluído.".
 No computador, o app aparece numa coluna de celular centralizada.
+
+A partir de 768px de largura (tablet e computador) a versão troca o esqueleto de celular por abas no topo,
+menu de ferramentas em colunas e layouts largos (conversa com painéis laterais, índice fixo nas ferramentas).
